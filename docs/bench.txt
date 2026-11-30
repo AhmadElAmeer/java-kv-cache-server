@@ -1,0 +1,25 @@
+clients=1 segments=16 pipeline=1 reads=90% keys=10000 value=100B
+ops=177858  throughput=35562 ops/s  latency us: p50=8.7 p99=119.7 p99.9=318.8
+
+clients=8 segments=1 pipeline=1 reads=90% keys=10000 value=100B
+ops=454610  throughput=90845 ops/s  latency us: p50=14.2 p99=722.2 p99.9=3590.4
+
+clients=8 segments=16 pipeline=1 reads=90% keys=10000 value=100B
+ops=651490  throughput=130197 ops/s  latency us: p50=6.7 p99=763.3 p99.9=3158.1
+
+clients=32 segments=16 pipeline=1 reads=90% keys=10000 value=100B
+ops=602557  throughput=120405 ops/s  latency us: p50=9.2 p99=3664.1 p99.9=8334.5
+
+clients=4 segments=16 pipeline=32 reads=90% keys=10000 value=100B
+ops=2942560  throughput=587464 ops/s  latency us: p50=3.5 p99=68.4 p99.9=188.6
+
+clients=8 segments=16 pipeline=1 reads=50% keys=10000 value=100B
+ops=589265  throughput=117778 ops/s  latency us: p50=8.1 p99=868.3 p99.9=3181.7
+
+# Repeat runs, 8 clients, 90% reads, segments 1 vs 16 (alternating)
+segments=1 ops=550895  throughput=110099 ops/s  latency us: p50=8.4 p99=734.3 p99.9=3130.3
+segments=16 ops=700004  throughput=139908 ops/s  latency us: p50=7.4 p99=830.0 p99.9=2469.2
+segments=1 ops=582564  throughput=116427 ops/s  latency us: p50=8.9 p99=622.7 p99.9=2510.3
+segments=16 ops=651067  throughput=130097 ops/s  latency us: p50=7.9 p99=881.9 p99.9=3070.8
+segments=1 ops=570114  throughput=113949 ops/s  latency us: p50=8.7 p99=657.3 p99.9=3423.0
+segments=16 ops=581052  throughput=116099 ops/s  latency us: p50=7.7 p99=797.3 p99.9=3472.7
